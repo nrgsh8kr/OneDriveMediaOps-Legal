@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** November 2026
+**Last Updated:** December 2026
 
 ## Overview
 
@@ -43,9 +43,9 @@ When enabled, OneDrive Photos & Videos Dupes uses:
 **Analytics events** (parameters are counts, durations, outcome codes and error types; never file names or contents):
 - App start and sign-in: `app_started`, `login_attempt`, `login_success`, `login_failure`, `login_cancelled`, `login_abandoned`, `silent_auth_completed`, `msal_init_failed`, `login_ready` (from 1.1.52), `login_auto_retry` and `login_stop_shown` (from 1.1.53)
 - Steps before a scan (from 1.1.53): `main_viewed`, `folder_browser_opened`, `folder_list_loaded`, `scan_settings_viewed`, `scan_requested` (counts only, never folder names)
-- Scans: `scan_started`, `scan_completed`, `scan_cancelled`, `scan_failed`, `scan_interrupted`, `fgs_start_blocked`, `scan_folders_skipped` and `scan_process_exit` (from 1.1.51)
-- Results and selection (from 1.1.52): `results_viewed`, `results_lost`, `smart_select_used`, `select_all_used`, `selection_cleared`
-- Deletion: `files_deleted`, `delete_failed`, `delete_confirm_shown` and `delete_confirm_cancelled` (from 1.1.52)
+- Scans: `scan_started`, `scan_completed`, `scan_cancelled`, `scan_failed`, `scan_interrupted`, `fgs_start_blocked`, `scan_folders_skipped` and `scan_process_exit` (from 1.1.51); from 1.1.56 `scan_progress` (about every 2 minutes while a scan runs) and `scan_stalled` (when a scan stops making progress), which, like `scan_cancelled` and `scan_interrupted` from 1.1.56, carry progress counts, OneDrive's response codes and wait times, and how much memory the app is using
+- Results and selection (from 1.1.52): `results_viewed`, `results_lost`, `smart_select_used`, `select_all_used`, `selection_cleared`; from 1.1.55 `selection_replaced`, `results_left` and `results_position_restored` (counts and positions in the list only)
+- Deletion: `files_deleted`, `delete_failed`, `delete_confirm_shown` and `delete_confirm_cancelled` (from 1.1.52); from 1.1.56 `delete_undo_tapped` and `delete_undo_result`, when you undo a delete (how many files were restored and how many weren't, and why not)
 - Google Play rating prompt (from 1.1.50): `review_prompt_requested` (with the app version code and the device's model codename, e.g. `husky`), `review_flow_result`, `review_flow_completed`
 - Settings: `settings_changed`
 - Plus Firebase's automatic events (e.g. first open, session start, screen view, engagement time)
@@ -57,6 +57,7 @@ When enabled, OneDrive Photos & Videos Dupes uses:
 - Device model, OS version, app version and build number
 - Memory and storage usage at crash time
 - Diagnostic keys (e.g. scan phase, folder count, demo mode, last sign-in outcome)
+- From 1.1.56, a report when a scan stops making progress, with the same counts as `scan_stalled`
 - Firebase installation ID, and (from 1.1.49) your diagnostic ID
 
 ## Data Storage
